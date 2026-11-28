@@ -908,18 +908,18 @@ function renderManageList(files, featuredKeys, visibleKeys, chibiKeys, halfBodyK
       }
     });
 
+    // all checkboxes go in one wrapping group so a long row never
+    // pushes later ones (or the Delete button) off-screen
+    const toggles = document.createElement('div');
+    toggles.className = 'manage-item__toggles';
+    [
+      featuredLabel, visibleLabel, chibiLabel, halfBodyLabel, fullBodyLabel,
+      contactLabel, backgroundLabel, chibiExLabel, halfBodyExLabel, fullBodyExLabel,
+    ].forEach((l) => { if (l) toggles.appendChild(l); });
+
     row.appendChild(thumb);
     row.appendChild(info);
-    if (featuredLabel) row.appendChild(featuredLabel);
-    if (visibleLabel) row.appendChild(visibleLabel);
-    if (chibiLabel) row.appendChild(chibiLabel);
-    if (halfBodyLabel) row.appendChild(halfBodyLabel);
-    if (fullBodyLabel) row.appendChild(fullBodyLabel);
-    if (contactLabel) row.appendChild(contactLabel);
-    if (backgroundLabel) row.appendChild(backgroundLabel);
-    if (chibiExLabel) row.appendChild(chibiExLabel);
-    if (halfBodyExLabel) row.appendChild(halfBodyExLabel);
-    if (fullBodyExLabel) row.appendChild(fullBodyExLabel);
+    row.appendChild(toggles);
     row.appendChild(deleteBtn);
     manageList.appendChild(row);
   });

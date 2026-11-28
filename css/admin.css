@@ -217,6 +217,7 @@
 
 .manage-item {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-sm);
   border: 1px solid var(--line);
@@ -234,8 +235,15 @@
 }
 
 .manage-item__info {
-  flex: 1;
+  flex: 1 1 140px;
   min-width: 0;
+}
+
+.manage-item__toggles {
+  flex: 2 1 320px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
 }
 
 .manage-item__name {
