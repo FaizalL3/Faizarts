@@ -383,9 +383,13 @@ const HALFBODY_PATH = `${IMAGES_PATH}/halfbody.json`;
 const FULLBODY_PATH = `${IMAGES_PATH}/fullbody.json`;
 const CONTACT_PATH = `${IMAGES_PATH}/contact.json`;
 const BACKGROUND_PATH = `${IMAGES_PATH}/background.json`;
+const CHIBI_EX_PATH = `${IMAGES_PATH}/chibi-extra.json`;
+const HALFBODY_EX_PATH = `${IMAGES_PATH}/halfbody-extra.json`;
+const FULLBODY_EX_PATH = `${IMAGES_PATH}/fullbody-extra.json`;
 const STATUS_PATH = 'status.json'; // lives at the repo root, not under /images
 const MAX_FEATURED = 3; // matches the homepage preview grid size
 const MAX_CATEGORY_IMAGE = 1; // one example image per price category
+const MAX_EXTRA_EXAMPLES = 5; // extra viewer images per price category (C.Ex / H.Ex / F.Ex)
 
 function baseKeyFromFilename(filename) {
   const idx = filename.lastIndexOf('.');
@@ -460,6 +464,27 @@ async function saveContactKeys(token, keys) {
   return saveKeyListFile(token, CONTACT_PATH, keys, 'Update contact page image via admin panel');
 }
 
+async function loadChibiExKeys(token) {
+  return loadKeyListFile(token, CHIBI_EX_PATH);
+}
+async function saveChibiExKeys(token, keys) {
+  return saveKeyListFile(token, CHIBI_EX_PATH, keys, 'Update chibi extra examples via admin panel');
+}
+
+async function loadHalfBodyExKeys(token) {
+  return loadKeyListFile(token, HALFBODY_EX_PATH);
+}
+async function saveHalfBodyExKeys(token, keys) {
+  return saveKeyListFile(token, HALFBODY_EX_PATH, keys, 'Update half body extra examples via admin panel');
+}
+
+async function loadFullBodyExKeys(token) {
+  return loadKeyListFile(token, FULLBODY_EX_PATH);
+}
+async function saveFullBodyExKeys(token, keys) {
+  return saveKeyListFile(token, FULLBODY_EX_PATH, keys, 'Update full body extra examples via admin panel');
+}
+
 async function loadBackgroundKeys(token) {
   return loadKeyListFile(token, BACKGROUND_PATH);
 }
@@ -508,6 +533,9 @@ async function fetchImagesFolder(token) {
     'fullbody.json',
     'contact.json',
     'background.json',
+    'chibi-extra.json',
+    'halfbody-extra.json',
+    'fullbody-extra.json',
   ]);
   return Array.isArray(data) ? data.filter((f) => f.type === 'file' && !metaFiles.has(f.name)) : [];
 }
@@ -607,7 +635,7 @@ function buildToggleCheckbox({ label, key, currentKeysRef, saveFn, maxCount, onL
   return wrap;
 }
 
-function renderManageList(files, featuredKeys, visibleKeys, chibiKeys, halfBodyKeys, fullBodyKeys, contactKeys, backgroundKeys) {
+function renderManageList(files, featuredKeys, visibleKeys, chibiKeys, halfBodyKeys, fullBodyKeys, contactKeys, backgroundKeys, chibiExKeys, halfBodyExKeys, fullBodyExKeys) {
   manageList.innerHTML = '';
 
   if (files.length === 0) {
@@ -625,6 +653,9 @@ function renderManageList(files, featuredKeys, visibleKeys, chibiKeys, halfBodyK
   const currentFullBodyRef = [fullBodyKeys.slice()];
   const currentContactRef = [contactKeys.slice()];
   const currentBackgroundRef = [backgroundKeys.slice()];
+  const currentChibiExRef = [chibiExKeys.slice()];
+  const currentHalfBodyExRef = [halfBodyExKeys.slice()];
+  const currentFullBodyExRef = [fullBodyExKeys.slice()];
   // one promise-chain queue per list, shared by every checkbox for that list
   const featuredQueueRef = [Promise.resolve()];
   const visibleQueueRef = [Promise.resolve()];
@@ -633,6 +664,9 @@ function renderManageList(files, featuredKeys, visibleKeys, chibiKeys, halfBodyK
   const fullBodyQueueRef = [Promise.resolve()];
   const contactQueueRef = [Promise.resolve()];
   const backgroundQueueRef = [Promise.resolve()];
+  const chibiExQueueRef = [Promise.resolve()];
+  const halfBodyExQueueRef = [Promise.resolve()];
+  const fullBodyExQueueRef = [Promise.resolve()];
 
   files.forEach((file) => {
     const row = document.createElement('div');
@@ -674,6 +708,9 @@ function renderManageList(files, featuredKeys, visibleKeys, chibiKeys, halfBodyK
     let fullBodyLabel = null;
     let contactLabel = null;
     let backgroundLabel = null;
+    let chibiExLabel = null;
+    let halfBodyExLabel = null;
+    let fullBodyExLabel = null;
     if (isImage) {
       const key = baseKeyFromFilename(file.name);
 
@@ -753,6 +790,42 @@ function renderManageList(files, featuredKeys, visibleKeys, chibiKeys, halfBodyK
         offLabel: `${file.name} removed from the homepage background rotation.`,
         queueRef: backgroundQueueRef,
       });
+
+      // Extra examples: up to 5 more images per category, browsable with
+      // arrows in the Prices page's enlarged view (the main example above
+      // is always shown first).
+      chibiExLabel = buildToggleCheckbox({
+        label: 'C.Ex',
+        key,
+        currentKeysRef: currentChibiExRef,
+        saveFn: saveChibiExKeys,
+        maxCount: MAX_EXTRA_EXAMPLES,
+        onLabel: `${file.name} added to the Chibi extra examples.`,
+        offLabel: `Removed ${file.name} from the Chibi extra examples.`,
+        queueRef: chibiExQueueRef,
+      });
+
+      halfBodyExLabel = buildToggleCheckbox({
+        label: 'H.Ex',
+        key,
+        currentKeysRef: currentHalfBodyExRef,
+        saveFn: saveHalfBodyExKeys,
+        maxCount: MAX_EXTRA_EXAMPLES,
+        onLabel: `${file.name} added to the Half Body extra examples.`,
+        offLabel: `Removed ${file.name} from the Half Body extra examples.`,
+        queueRef: halfBodyExQueueRef,
+      });
+
+      fullBodyExLabel = buildToggleCheckbox({
+        label: 'F.Ex',
+        key,
+        currentKeysRef: currentFullBodyExRef,
+        saveFn: saveFullBodyExKeys,
+        maxCount: MAX_EXTRA_EXAMPLES,
+        onLabel: `${file.name} added to the Full Body extra examples.`,
+        offLabel: `Removed ${file.name} from the Full Body extra examples.`,
+        queueRef: fullBodyExQueueRef,
+      });
     }
 
     const deleteBtn = document.createElement('button');
@@ -809,6 +882,9 @@ function renderManageList(files, featuredKeys, visibleKeys, chibiKeys, halfBodyK
             { ref: currentFullBodyRef, queueRef: fullBodyQueueRef, saveFn: saveFullBodyKeys, label: 'Full Body example' },
             { ref: currentContactRef, queueRef: contactQueueRef, saveFn: saveContactKeys, label: 'Contact' },
             { ref: currentBackgroundRef, queueRef: backgroundQueueRef, saveFn: saveBackgroundKeys, label: 'Faizarts background' },
+            { ref: currentChibiExRef, queueRef: chibiExQueueRef, saveFn: saveChibiExKeys, label: 'C.Ex' },
+            { ref: currentHalfBodyExRef, queueRef: halfBodyExQueueRef, saveFn: saveHalfBodyExKeys, label: 'H.Ex' },
+            { ref: currentFullBodyExRef, queueRef: fullBodyExQueueRef, saveFn: saveFullBodyExKeys, label: 'F.Ex' },
           ];
 
           listsToClean.forEach(({ ref, queueRef, saveFn, label }) => {
@@ -841,6 +917,9 @@ function renderManageList(files, featuredKeys, visibleKeys, chibiKeys, halfBodyK
     if (fullBodyLabel) row.appendChild(fullBodyLabel);
     if (contactLabel) row.appendChild(contactLabel);
     if (backgroundLabel) row.appendChild(backgroundLabel);
+    if (chibiExLabel) row.appendChild(chibiExLabel);
+    if (halfBodyExLabel) row.appendChild(halfBodyExLabel);
+    if (fullBodyExLabel) row.appendChild(fullBodyExLabel);
     row.appendChild(deleteBtn);
     manageList.appendChild(row);
   });
@@ -859,6 +938,9 @@ async function loadManageList() {
     { load: loadFullBodyKeys, save: saveFullBodyKeys, label: 'Full Body example' },
     { load: loadContactKeys, save: saveContactKeys, label: 'Contact' },
     { load: loadBackgroundKeys, save: saveBackgroundKeys, label: 'Faizarts background' },
+    { load: loadChibiExKeys, save: saveChibiExKeys, label: 'C.Ex' },
+    { load: loadHalfBodyExKeys, save: saveHalfBodyExKeys, label: 'H.Ex' },
+    { load: loadFullBodyExKeys, save: saveFullBodyExKeys, label: 'F.Ex' },
   ];
 
   try {

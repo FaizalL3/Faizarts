@@ -741,3 +741,75 @@ button:focus-visible {
   outline: 2px solid var(--coral);
   outline-offset: 3px;
 }
+
+/* ============================================
+   PRICE VIEWER (enlarged example images on Prices page)
+   ============================================ */
+.pv-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 10, 12, 0.82); /* greyed-out page behind */
+  padding: var(--space-md);
+}
+
+.pv-lightbox.is-open {
+  display: flex;
+}
+
+.pv-lightbox__img {
+  max-width: min(86vw, 1100px);
+  max-height: 86vh;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.pv-lightbox__close,
+.pv-lightbox__arrow {
+  position: absolute;
+  background: rgba(31, 30, 36, 0.85);
+  color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 1.6rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.pv-lightbox__close:hover,
+.pv-lightbox__arrow:hover {
+  border-color: var(--coral);
+  color: var(--coral);
+}
+
+.pv-lightbox__close {
+  top: var(--space-sm);
+  right: var(--space-sm);
+}
+
+.pv-lightbox__arrow {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.pv-lightbox__arrow--prev { left: var(--space-sm); }
+.pv-lightbox__arrow--next { right: var(--space-sm); }
+
+.pv-lightbox__count {
+  position: absolute;
+  bottom: var(--space-sm);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.85rem;
+  color: var(--muted);
+}

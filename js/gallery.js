@@ -249,6 +249,134 @@ async function renderCategoryExample(containerSelector, categoryFile, fitMode = 
 }
 
 // ============================================
+// Price category viewer (Prices page)
+// Clicking a category's example image opens a centered, enlarged view
+// over a greyed-out page. The category's main example comes first,
+// followed by up to 5 extras (C.Ex / H.Ex / F.Ex in admin.html), which
+// can be browsed with the arrows on either side.
+// ============================================
+let priceViewerEl = null;
+let priceViewerState = { images: [], index: 0 };
+
+function buildPriceViewer() {
+  const el = document.createElement('div');
+  el.className = 'pv-lightbox';
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-modal', 'true');
+  el.innerHTML = `
+    <button class="pv-lightbox__close" aria-label="Close">&times;</button>
+    <button class="pv-lightbox__arrow pv-lightbox__arrow--prev" aria-label="Previous image">&#8249;</button>
+    <img class="pv-lightbox__img" alt="" />
+    <button class="pv-lightbox__arrow pv-lightbox__arrow--next" aria-label="Next image">&#8250;</button>
+    <div class="pv-lightbox__count"></div>
+  `;
+  document.body.appendChild(el);
+
+  el.addEventListener('click', (e) => {
+    // clicking the greyed-out background closes it
+    if (e.target === el) closePriceViewer();
+  });
+  el.querySelector('.pv-lightbox__close').addEventListener('click', closePriceViewer);
+  el.querySelector('.pv-lightbox__arrow--prev').addEventListener('click', () => stepPriceViewer(-1));
+  el.querySelector('.pv-lightbox__arrow--next').addEventListener('click', () => stepPriceViewer(1));
+
+  document.addEventListener('keydown', (e) => {
+    if (!el.classList.contains('is-open')) return;
+    if (e.key === 'Escape') closePriceViewer();
+    else if (e.key === 'ArrowLeft') stepPriceViewer(-1);
+    else if (e.key === 'ArrowRight') stepPriceViewer(1);
+  });
+
+  return el;
+}
+
+function showPriceViewerImage() {
+  const { images, index } = priceViewerState;
+  const piece = images[index];
+  const img = priceViewerEl.querySelector('.pv-lightbox__img');
+  img.src = piece.stillUrl;
+  img.alt = piece.title;
+
+  const multi = images.length > 1;
+  priceViewerEl.querySelectorAll('.pv-lightbox__arrow').forEach((a) => {
+    a.style.display = multi ? '' : 'none';
+  });
+  priceViewerEl.querySelector('.pv-lightbox__count').textContent = multi ? `${index + 1} / ${images.length}` : '';
+}
+
+function stepPriceViewer(delta) {
+  const n = priceViewerState.images.length;
+  if (n < 2) return;
+  priceViewerState.index = (priceViewerState.index + delta + n) % n;
+  showPriceViewerImage();
+}
+
+function openPriceViewer(images) {
+  if (!priceViewerEl) priceViewerEl = buildPriceViewer();
+  priceViewerState = { images, index: 0 };
+  showPriceViewerImage();
+  priceViewerEl.classList.add('is-open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePriceViewer() {
+  if (!priceViewerEl) return;
+  priceViewerEl.classList.remove('is-open');
+  document.body.style.overflow = '';
+}
+
+/**
+ * configs: [{ selector, mainFile, extraFile }] — e.g.
+ *   { selector: '#chibi-example', mainFile: 'chibi.json', extraFile: 'chibi-extra.json' }
+ * A category with no main example and no extras is left untouched
+ * (not clickable), so nothing breaks before art has been picked.
+ */
+async function initPriceViewers(configs) {
+  let pieces;
+  try {
+    pieces = await loadGalleryPieces();
+  } catch (err) {
+    console.warn('Price viewer: fetch failed', err);
+    return;
+  }
+  const byKey = new Map(pieces.map((p) => [p.key, p]));
+
+  await Promise.all(
+    configs.map(async ({ selector, mainFile, extraFile }) => {
+      const container = document.querySelector(selector);
+      if (!container) return;
+
+      const [mainKey, extraKeys] = await Promise.all([
+        loadCategoryKey(mainFile),
+        loadKeyListFromRaw(extraFile),
+      ]);
+
+      // main example first, then extras; skip duplicates and missing files
+      const orderedKeys = [mainKey, ...extraKeys].filter(Boolean);
+      const seen = new Set();
+      const images = orderedKeys
+        .filter((k) => (seen.has(k) ? false : (seen.add(k), true)))
+        .map((k) => byKey.get(k))
+        .filter(Boolean)
+        .slice(0, 6);
+
+      if (images.length === 0) return;
+
+      container.classList.add('is-clickable');
+      container.setAttribute('role', 'button');
+      container.setAttribute('tabindex', '0');
+      container.addEventListener('click', () => openPriceViewer(images));
+      container.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openPriceViewer(images);
+        }
+      });
+    })
+  );
+}
+
+// ============================================
 // Commission status badge (homepage)
 // ============================================
 async function loadCommissionStatus() {
