@@ -820,15 +820,15 @@ button:focus-visible {
 .hero__scroll {
   position: absolute;
   left: 50%;
-  bottom: var(--space-md);
+  bottom: 0.5rem;
   margin-left: -24px;
-  width: 48px;
-  height: 48px;
+  width: 50px;
+  height: 50px;
   z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--paper);
+  color: #ff6a2b; /* bright orange */
   border-radius: 50%;
   /* opacity is driven by scroll position in initHeroScrollArrow() */
 }
@@ -838,7 +838,7 @@ button:focus-visible {
 }
 
 .hero__scroll:hover {
-  color: var(--coral);
+  color: #ff8a55;
 }
 
 @keyframes hero-arrow-bob {
