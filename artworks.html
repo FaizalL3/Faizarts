@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Projects — Faizal Illustrations</title>
+  <title>Artworks — Faizarts</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
@@ -12,13 +12,13 @@
 <body>
 
   <nav class="nav">
-    <a href="index.html" class="nav__mark">Faizal Illustrations</a>
+    <a href="index.html" class="nav__mark">Faizarts</a>
     <button class="nav__toggle" aria-label="Toggle menu">
       <span></span><span></span><span></span>
     </button>
     <ul class="nav__links">
       <li><a href="index.html">Home</a></li>
-      <li><a href="projects.html" class="active">Projects</a></li>
+      <li><a href="artworks.html" class="active">Artworks</a></li>
       <li><a href="prices.html">Prices</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
@@ -26,16 +26,16 @@
 
   <main>
     <header class="page-head wrap">
-      <h1 class="page-head__title">Projects</h1>
+      <h1 class="page-head__title">Artworks</h1>
       <p class="page-head__sub">
         Click a piece to see it full size and play the timelapse, or
-        hover for five seconds and it'll start on its own.
+        hover for three seconds and it'll start on its own.
       </p>
     </header>
 
     <section class="section">
       <div class="wrap">
-        <div class="grid" id="projects-gallery-grid">
+        <div class="grid" id="artworks-gallery-grid">
 
           <div class="art-card" data-still="" data-timelapse="" data-title="Piece 01">
             <div class="art-card__placeholder">Drawing 01</div>
@@ -99,7 +99,7 @@
   </main>
 
   <footer class="footer wrap">
-    <span>&copy; 2026 Faizal Illustrations</span>
+    <span>&copy; 2026 Faizarts</span>
     <a href="index.html">Back to home</a>
   </footer>
 
@@ -115,7 +115,7 @@
   <script src="js/main.js"></script>
   <script src="js/gallery.js"></script>
   <script>
-    renderGallery('#projects-gallery-grid', 8, 'visible');
+    renderGallery('#artworks-gallery-grid', 8, 'visible');
   </script>
 </body>
 </html>
