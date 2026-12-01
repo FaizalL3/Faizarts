@@ -19,7 +19,7 @@
     </button>
     <ul class="nav__links">
       <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="projects.html">Projects</a></li>
+      <li><a href="artworks.html">Artworks</a></li>
       <li><a href="prices.html">Prices</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
@@ -37,11 +37,6 @@
         body commissions. Every drawing is built up in layers, start to
         finish, and you can watch the whole process unfold.
       </p>
-      <div class="hero__cta">
-        <a href="projects.html" class="btn btn--primary">View projects</a>
-        <a href="prices.html" class="btn btn--ghost">See prices</a>
-      </div>
-
       <div class="status-badge status-badge--open" id="status-badge">
         <span class="status-badge__dot"></span>
         <span class="status-badge__text">Commissions Open</span>
@@ -51,15 +46,21 @@
       <div class="hero__story">
         <!-- Your story goes here -->
       </div>
+
+      <a href="#artworks" class="hero__scroll" id="hero-scroll" aria-label="Scroll down to Artworks">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M5 10L14 19L23 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
     </section>
 
-    <!-- ============ PROJECTS PREVIEW ============ -->
-    <section class="section" id="projects">
+    <!-- ============ ARTWORKS PREVIEW ============ -->
+    <section class="section" id="artworks">
       <div class="wrap">
         <div class="section__head">
           <div>
             <span class="section__eyebrow">Selected work</span>
-            <h2 class="section__title">Projects</h2>
+            <h2 class="section__title">Artworks</h2>
           </div>
         </div>
 
@@ -90,7 +91,7 @@
         </div>
 
         <div class="grid__footer">
-          <a href="projects.html" class="view-more">
+          <a href="artworks.html" class="view-more">
             View more
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -157,6 +158,7 @@
     renderGallery('#home-gallery-grid', 3, 'featured');
     renderCommissionStatus('#status-badge');
     initHeroBackground('#hero-bg');
+    initHeroScrollArrow('#hero-scroll');
   </script>
 </body>
 </html>

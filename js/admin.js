@@ -696,8 +696,8 @@ function renderManageList(files, featuredKeys, visibleKeys, chibiKeys, halfBodyK
     // only stills get these; a timelapse video rides along with its
     // still automatically and isn't picked separately.
     //   Featured        -> homepage's 3-card preview (max 3)
-    //   Visible         -> shows on the full Projects page at all (no cap;
-    //                      unchecked pieces stay hidden from Projects entirely)
+    //   Visible         -> shows on the full Artworks page at all (no cap;
+    //                      unchecked pieces stay hidden from Artworks entirely)
     //   Chibi example / Half Body example / Full Body example
     //                   -> the single sample image shown for that category
     //                      on the Prices page (max 1 each)
@@ -731,8 +731,8 @@ function renderManageList(files, featuredKeys, visibleKeys, chibiKeys, halfBodyK
         currentKeysRef: currentVisibleRef,
         saveFn: saveVisibleKeys,
         maxCount: null,
-        onLabel: `${file.name} is now visible on the Projects page.`,
-        offLabel: `${file.name} is now hidden from the Projects page.`,
+        onLabel: `${file.name} is now visible on the Artworks page.`,
+        offLabel: `${file.name} is now hidden from the Artworks page.`,
         queueRef: visibleQueueRef,
       });
 

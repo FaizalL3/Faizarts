@@ -131,7 +131,7 @@ function buildArtCard(piece) {
  *                            in the order they were picked. Falls back to
  *                            newest-first if nothing has been featured yet,
  *                            so the homepage isn't empty before you curate it.
- *   'visible'  (projects page) — only pieces checked "Visible" in admin.html.
+ *   'visible'  (artworks page) — only pieces checked "Visible" in admin.html.
  *                            This is opt-in: nothing shows here until you've
  *                            explicitly marked pieces visible. No fallback,
  *                            since showing un-vetted uploads by default isn't
@@ -546,4 +546,28 @@ async function initHeroBackground(containerSelector) {
   }
 
   showNext();
+}
+
+
+// ============================================
+// Hero scroll arrow (homepage)
+// Fades out gradually as you scroll down the hero and fades back in as
+// you scroll back up. Clicking it scrolls down to the Artworks section
+// (the smooth scrolling itself comes from the anchor link + CSS).
+// ============================================
+function initHeroScrollArrow(selector) {
+  const arrow = document.querySelector(selector);
+  if (!arrow) return;
+
+  function update() {
+    // fully visible at the very top, fully gone after ~40% of a screen
+    const fadeDistance = window.innerHeight * 0.4;
+    const opacity = Math.max(0, Math.min(1, 1 - window.scrollY / fadeDistance));
+    arrow.style.opacity = opacity;
+    arrow.style.pointerEvents = opacity < 0.15 ? 'none' : 'auto';
+  }
+
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
 }

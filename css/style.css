@@ -434,7 +434,7 @@ button {
 }
 
 /* ============================================
-   Project grid + sketch-reveal cards
+   Artwork grid + sketch-reveal cards
    ============================================ */
 .grid {
   display: grid;
@@ -812,4 +812,44 @@ button:focus-visible {
   transform: translateX(-50%);
   font-size: 0.85rem;
   color: var(--muted);
+}
+
+/* ============================================
+   HERO SCROLL ARROW (homepage)
+   ============================================ */
+.hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-md);
+  margin-left: -24px;
+  width: 48px;
+  height: 48px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--paper);
+  border-radius: 50%;
+  /* opacity is driven by scroll position in initHeroScrollArrow() */
+}
+
+.hero__scroll svg {
+  animation: hero-arrow-bob 1.6s ease-in-out infinite;
+}
+
+.hero__scroll:hover {
+  color: var(--coral);
+}
+
+@keyframes hero-arrow-bob {
+  0%, 100% { transform: translateY(-5px); }
+  50% { transform: translateY(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__scroll svg { animation: none; }
+}
+
+#artworks {
+  scroll-margin-top: 4rem;
 }
