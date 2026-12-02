@@ -174,3 +174,42 @@ function attachArtCardBehavior(cards) {
 
 // wire up any cards already present in the static HTML on load
 attachArtCardBehavior(document.querySelectorAll('.art-card'));
+
+// ============================================
+// Copy-to-clipboard cards (e.g. the Email card on the Contact page)
+// Any element with data-copy="text" copies that text when clicked and
+// briefly shows "Copied!" in place of its .contact-card__detail line.
+// ============================================
+document.querySelectorAll('[data-copy]').forEach((el) => {
+  const detail = el.querySelector('.contact-card__detail');
+  const original = detail ? detail.textContent : '';
+  let resetTimer = null;
+
+  function showCopied(ok) {
+    if (!detail) return;
+    detail.textContent = ok ? 'Copied!' : 'Copy failed — select and copy manually';
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => { detail.textContent = original; }, 1800);
+  }
+
+  el.addEventListener('click', async (e) => {
+    e.preventDefault();
+    const text = el.getAttribute('data-copy');
+    try {
+      await navigator.clipboard.writeText(text);
+      showCopied(true);
+    } catch {
+      // fallback for browsers/contexts without the async clipboard API
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch {}
+      document.body.removeChild(ta);
+      showCopied(ok);
+    }
+  });
+});
